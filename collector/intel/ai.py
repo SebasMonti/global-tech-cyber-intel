@@ -25,6 +25,9 @@ from .normalize import extract_cves
 log = logging.getLogger(__name__)
 
 
+RETRY_WAITS = (8, 25)
+
+
 class ProviderUnavailable(Exception):
     pass
 
@@ -126,6 +129,7 @@ class AIClient:
         self.exhausted: set[str] = set()
         self.client = client or httpx.Client(timeout=timeout)
         self.calls = 0
+        self._last_call: dict[str, float] = {}
         self.errors: list[str] = []
 
     @property
@@ -139,7 +143,11 @@ class AIClient:
         headers = {"Authorization": f"Bearer {p.api_key}", "Content-Type": "application/json"}
         if p.name == "openrouter":
             headers["X-Title"] = "Global Tech & Cyber Intelligence Dashboard"
+        wait = p.min_interval - (time.monotonic() - self._last_call.get(p.name, float("-inf")))
+        if wait > 0:
+            time.sleep(wait)
         r = self.client.post(f"{p.base_url.rstrip('/')}/chat/completions", json=body, headers=headers)
+        self._last_call[p.name] = time.monotonic()
         self.calls += 1
         if r.status_code == 400 and p.json_mode and "response_format" in r.text:
             p.json_mode = False
@@ -155,14 +163,14 @@ class AIClient:
         for p in self.providers:
             if p.name in self.exhausted:
                 continue
-            for attempt in range(2):
+            for attempt in range(3):
                 try:
                     content = self._call(p, messages)
                     return _extract_json(content), f"{p.name}:{p.model}"
                 except ProviderUnavailable as exc:
                     last_err = str(exc)
-                    if "429" in last_err and attempt == 0:
-                        time.sleep(8)  # límite por minuto: un reintento corto
+                    if re.search(r"HTTP (429|5\d\d)", last_err) and attempt < 2:
+                        time.sleep(RETRY_WAITS[attempt])  # límite por minuto o saturación temporal
                         continue
                     self.exhausted.add(p.name)
                     break

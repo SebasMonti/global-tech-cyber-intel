@@ -98,6 +98,7 @@ class AIProvider:
     api_key: str
     model: str
     json_mode: bool = True
+    min_interval: float = 0.0   # segundos entre llamadas, para respetar los límites por minuto
 
 
 @dataclass
@@ -148,6 +149,14 @@ def _providers_from_env() -> list[AIProvider]:
             "https://generativelanguage.googleapis.com/v1beta/openai",
             _env("GEMINI_API_KEY", ""),
             _env("GEMINI_MODEL", "gemini-flash-latest"),
+            min_interval=7.0,
+        ),
+        "gemini-lite": AIProvider(
+            "gemini-lite",
+            "https://generativelanguage.googleapis.com/v1beta/openai",
+            _env("GEMINI_API_KEY", ""),
+            _env("GEMINI_LITE_MODEL", "gemini-flash-lite-latest"),
+            min_interval=5.0,
         ),
         "groq": AIProvider(
             "groq",
