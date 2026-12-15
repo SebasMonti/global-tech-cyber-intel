@@ -194,12 +194,27 @@ class VulnCollector:
                 self.stats["kev_enriched"] += 1
 
     # ---------------------------------------------------------------- EPSS
+    def _epss_get(self, chunk: list[str]) -> list[dict]:
+        for attempt in range(3):
+            try:
+                r = self.client.get(EPSS_URL, params={"cve": ",".join(chunk)}, timeout=30)
+                r.raise_for_status()
+                return r.json().get("data", [])
+            except (httpx.HTTPError, ValueError):
+                if attempt == 2:
+                    raise
+                time.sleep(3 * (attempt + 1))
+        return []
+
     def sync_epss(self, ids: list[str]) -> None:
+        failed: Exception | None = None
         for i in range(0, len(ids), 80):
-            chunk = ids[i : i + 80]
-            r = self.client.get(EPSS_URL, params={"cve": ",".join(chunk)}, timeout=30)
-            r.raise_for_status()
-            for row in r.json().get("data", []):
+            try:
+                data = self._epss_get(ids[i : i + 80])
+            except Exception as exc:  # noqa: BLE001 — un lote fallido no debe impedir los demás
+                failed = exc
+                continue
+            for row in data:
                 try:
                     self.db.upsert_vuln({
                         "cve_id": row["cve"], "epss": float(row["epss"]), "epss_percentile": float(row["percentile"]),
@@ -207,3 +222,5 @@ class VulnCollector:
                     self.stats["epss_updated"] += 1
                 except (KeyError, ValueError):
                     continue
+        if failed:
+            raise failed

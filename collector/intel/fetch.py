@@ -181,6 +181,9 @@ def fetch_source(client: httpx.Client, src: dict, health: dict | None = None) ->
                 if wait > 0:
                     time.sleep(wait)
                 r = client.get(url, headers=headers)
+                if r.status_code == 429:
+                    time.sleep(20)
+                    r = client.get(url, headers=headers)
                 _gdelt_last[0] = time.monotonic()
         else:
             r = client.get(url, headers=headers)

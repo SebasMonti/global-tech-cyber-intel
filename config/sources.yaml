@@ -15,7 +15,7 @@ cyber:
   - {id: ncsc-uk, name: NCSC UK, type: rss, tier: 1, url: "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"}
   # --- Laboratorios de investigación / fabricantes ---
   - {id: msft-security, name: Microsoft Security Blog, type: rss, tier: 1, url: "https://www.microsoft.com/en-us/security/blog/feed/"}
-  - {id: msrc, name: Microsoft MSRC, type: rss, tier: 1, url: "https://msrc.microsoft.com/blog/feed"}
+  - {id: msrc, name: Microsoft MSRC, type: rss, tier: 1, url: "https://msrc.microsoft.com/blog/feed", enabled: false}  # Microsoft retiró el feed
   - {id: google-ti, name: Google Threat Intelligence (Mandiant), type: rss, tier: 1, url: "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/"}
   - {id: talos, name: Cisco Talos, type: rss, tier: 1, url: "https://blog.talosintelligence.com/rss/"}
   - {id: unit42, name: Palo Alto Unit 42, type: rss, tier: 1, url: "https://unit42.paloaltonetworks.com/feed/"}

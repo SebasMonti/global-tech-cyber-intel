@@ -235,7 +235,7 @@ class DB:
 
     def kev_missing_cvss(self, limit: int) -> list[str]:
         return [r["cve_id"] for r in self.q(
-            "select cve_id from vulnerabilities where kev and cvss_score is null and description is null "
+            "select cve_id from vulnerabilities where kev and cvss_score is null and published_at is null "
             "order by kev_date_added desc nulls last limit %s", (limit,))]
 
     # ------------------------------------------------------- notifications
