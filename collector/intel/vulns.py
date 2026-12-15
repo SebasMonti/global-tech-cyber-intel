@@ -199,7 +199,8 @@ class VulnCollector:
     def _epss_get(self, chunk: list[str]) -> list[dict]:
         for attempt in range(3):
             try:
-                r = self.client.get(EPSS_URL, params={"cve": ",".join(chunk)}, timeout=30)
+                r = self.client.get(EPSS_URL, params={"cve": ",".join(chunk)},
+                                    headers={"Accept": "application/json"}, timeout=30)
                 r.raise_for_status()
                 return r.json().get("data", [])
             except (httpx.HTTPError, ValueError):

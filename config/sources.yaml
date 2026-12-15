@@ -67,7 +67,7 @@ tech:
   - {id: dcd, name: DatacenterDynamics, type: rss, tier: 2, url: "https://www.datacenterdynamics.com/en/rss/"}
   - {id: infoq, name: InfoQ, type: rss, tier: 2, url: "https://feed.infoq.com/"}
   - {id: techreview, name: MIT Technology Review, type: rss, tier: 2, url: "https://www.technologyreview.com/feed/"}
-  - {id: venturebeat-ai, name: VentureBeat AI, type: rss, tier: 2, url: "https://venturebeat.com/category/ai/feed/"}
+  - {id: venturebeat-ai, name: VentureBeat AI, type: rss, tier: 2, url: "https://venturebeat.com/category/ai/feed/", enabled: false}  # bloquea lectores automáticos
   - {id: zdnet, name: ZDNET, type: rss, tier: 2, url: "https://www.zdnet.com/news/rss.xml"}
   - {id: wired, name: WIRED, type: rss, tier: 2, url: "https://www.wired.com/feed/rss"}
   - {id: engadget, name: Engadget, type: rss, tier: 2, url: "https://www.engadget.com/rss.xml"}
