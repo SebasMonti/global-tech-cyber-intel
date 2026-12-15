@@ -1,0 +1,53 @@
+# =====================================================================
+# Reglas de notificación (Telegram y/o correo electrónico)
+# Las credenciales NO van aquí: se leen de variables de entorno / secretos.
+# =====================================================================
+
+enabled: true
+
+# Canales activos. Un canal sin credenciales configuradas se ignora en silencio.
+channels: [telegram, email]
+
+# Límite de alertas individuales por ejecución. Si se supera, se envía un
+# único resumen (digest) con el resto para evitar exceso de alertas.
+max_per_run: 5
+
+# Horario silencioso (hora local). Durante este rango solo se envían
+# alertas de nivel "Crítica"; el resto se omite.
+quiet_hours:
+  enabled: true
+  timezone: "America/Costa_Rica"
+  start: "23:00"
+  end: "07:00"
+
+# Solo se notifica información detectada en las últimas N horas
+# (evita avalanchas en la primera ejecución).
+max_age_hours: 6
+
+rules:
+  critical_cyberattack:
+    enabled: true
+    description: "Ataque informático crítico"
+    module: cyber
+    min_score: 85
+  major_breach:
+    enabled: true
+    description: "Filtración de datos importante"
+    module: cyber
+    min_score: 70
+    attack_types: ["Data Breach", "Data Leak", "Credential Leak"]
+  zero_day:
+    enabled: true
+    description: "Vulnerabilidad Zero-Day"
+    module: cyber
+    min_score: 60
+    tags_any: ["zero-day"]
+  kev_new:
+    enabled: true
+    description: "Vulnerabilidad explotada activamente (nuevo en CISA KEV)"
+    min_cvss: 0          # cualquier KEV nueva; sube el umbral si recibes demasiadas
+  tech_global:
+    enabled: true
+    description: "Noticia tecnológica de impacto mundial"
+    module: tech
+    min_score: 88

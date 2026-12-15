@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Tech &amp; Cyber Intelligence</title>
+  <meta name="description" content="Centro de inteligencia tecnológica y ciberseguridad actualizado cada hora.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1118'/%3E%3Cpath d='M16 5l10 4v7c0 6-4.3 10.3-10 12-5.7-1.7-10-6-10-12V9z' fill='none' stroke='%2322d3ee' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.2' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4l11 4.4v7.4c0 6.5-4.7 11.2-11 13.2-6.3-2-11-6.7-11-13.2V8.4z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="15" r="3.4" fill="currentColor"/></svg>
+        <div><strong>INTEL</strong><span>Tech &amp; Cyber</span></div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#/overview" data-route="overview"><i>◉</i>Overview</a>
+        <a href="#/tech" data-route="tech"><i>⌁</i>Technology News</a>
+        <a href="#/cyber" data-route="cyber"><i>⚠</i>Cybersecurity &amp; Hacking</a>
+        <a href="#/cve" data-route="cve"><i>⛨</i>CVE &amp; Vulnerabilities</a>
+        <a href="#/history" data-route="history"><i>☷</i>History</a>
+        <a href="#/status" data-route="status"><i>⟳</i>Estado del sistema</a>
+      </nav>
+      <div class="sidebar-foot" id="sidebar-status">
+        <div class="pulse"></div><span>Conectando…</span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menú">☰</button>
+        <form class="search" id="search-form" role="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Búsqueda global: empresa, CVE, grupo, tecnología…" autocomplete="off">
+          <kbd>/</kbd>
+        </form>
+        <div class="topbar-meta" id="topbar-meta"></div>
+      </header>
+      <div id="banner"></div>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+name: Deploy dashboard (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar config.js con la URL y la clave PÚBLICA de Supabase
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
+          TIMEZONE: ${{ vars.DASHBOARD_TIMEZONE || 'America/Costa_Rica' }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::warning::Define las variables de repositorio SUPABASE_URL y SUPABASE_KEY (Settings → Secrets and variables → Actions → Variables)."
+          fi
+          case "$SUPABASE_KEY" in
+            sb_secret_*) echo "::error::SUPABASE_KEY es una clave SECRETA. Usa la Publishable key."; exit 1;;
+          esac
+          python3 - <<'EOF'
+          import json, os
+          cfg = {"SUPABASE_URL": os.environ.get("SUPABASE_URL", ""), "SUPABASE_KEY": os.environ.get("SUPABASE_KEY", ""),
+                 "CRON_MINUTE": 17, "TIMEZONE": os.environ.get("TIMEZONE")}
+          open("web/js/config.js", "w").write("window.INTEL_CONFIG = " + json.dumps(cfg) + ";\n")
+          EOF
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

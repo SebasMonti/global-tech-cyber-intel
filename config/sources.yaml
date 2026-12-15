@@ -1,0 +1,127 @@
+# =====================================================================
+# Fuentes de información
+#   tier 1 = fuente oficial / primaria (gobierno, CERT, fabricante, laboratorio de investigación)
+#   tier 2 = medio especializado reconocido
+#   tier 3 = descubrimiento / agregador (amplía cobertura; menor peso de credibilidad)
+#   type   = rss | gdelt | googlenews
+# Puedes añadir, quitar o desactivar (enabled: false) fuentes sin tocar código.
+# Comprueba que responden con:  python -m intel check-sources
+# =====================================================================
+
+cyber:
+  # --- Oficiales / gobiernos ---
+  - {id: cisa-advisories, name: CISA Advisories, type: rss, tier: 1, url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"}
+  - {id: cisa-news, name: CISA News, type: rss, tier: 1, url: "https://www.cisa.gov/news.xml"}
+  - {id: ncsc-uk, name: NCSC UK, type: rss, tier: 1, url: "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"}
+  # --- Laboratorios de investigación / fabricantes ---
+  - {id: msft-security, name: Microsoft Security Blog, type: rss, tier: 1, url: "https://www.microsoft.com/en-us/security/blog/feed/"}
+  - {id: msrc, name: Microsoft MSRC, type: rss, tier: 1, url: "https://msrc.microsoft.com/blog/feed"}
+  - {id: google-ti, name: Google Threat Intelligence (Mandiant), type: rss, tier: 1, url: "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/"}
+  - {id: talos, name: Cisco Talos, type: rss, tier: 1, url: "https://blog.talosintelligence.com/rss/"}
+  - {id: unit42, name: Palo Alto Unit 42, type: rss, tier: 1, url: "https://unit42.paloaltonetworks.com/feed/"}
+  - {id: crowdstrike, name: CrowdStrike, type: rss, tier: 1, url: "https://www.crowdstrike.com/en-us/blog/feed"}
+  - {id: checkpoint-research, name: Check Point Research, type: rss, tier: 1, url: "https://research.checkpoint.com/feed/"}
+  - {id: cloudflare-security, name: Cloudflare Security, type: rss, tier: 1, url: "https://blog.cloudflare.com/tag/security/rss/"}
+  - {id: google-project-zero, name: Google Project Zero, type: rss, tier: 1, url: "https://googleprojectzero.blogspot.com/feeds/posts/default"}
+  # --- Medios especializados ---
+  - {id: thehackernews, name: The Hacker News, type: rss, tier: 2, url: "https://feeds.feedburner.com/TheHackersNews"}
+  - {id: bleepingcomputer, name: BleepingComputer, type: rss, tier: 2, url: "https://www.bleepingcomputer.com/feed/"}
+  - {id: krebs, name: Krebs on Security, type: rss, tier: 2, url: "https://krebsonsecurity.com/feed/"}
+  - {id: darkreading, name: Dark Reading, type: rss, tier: 2, url: "https://www.darkreading.com/rss.xml"}
+  - {id: securityweek, name: SecurityWeek, type: rss, tier: 2, url: "https://www.securityweek.com/feed/"}
+  - {id: therecord, name: The Record, type: rss, tier: 2, url: "https://therecord.media/feed/"}
+  - {id: securityaffairs, name: Security Affairs, type: rss, tier: 2, url: "https://securityaffairs.com/feed"}
+  - {id: helpnetsecurity, name: Help Net Security, type: rss, tier: 2, url: "https://www.helpnetsecurity.com/feed/"}
+  - {id: databreaches, name: DataBreaches.net, type: rss, tier: 2, url: "https://databreaches.net/feed/"}
+  # --- Descubrimiento global (otras fuentes internacionales) ---
+  - id: gdelt-cyber
+    name: GDELT (cobertura mundial)
+    type: gdelt
+    tier: 3
+    query: '(ransomware OR cyberattack OR "data breach" OR "zero-day" OR hackers OR "actively exploited")'
+  - id: gnews-cyber
+    name: Google News (ciberseguridad)
+    type: googlenews
+    tier: 3
+    query: 'ransomware OR cyberattack OR "data breach" OR "zero-day" when:1d'
+
+tech:
+  # --- Oficiales / primarias ---
+  - {id: msft-blog, name: Microsoft Official Blog, type: rss, tier: 1, url: "https://blogs.microsoft.com/feed/"}
+  - {id: google-blog, name: Google Blog, type: rss, tier: 1, url: "https://blog.google/rss/"}
+  - {id: apple-newsroom, name: Apple Newsroom, type: rss, tier: 1, url: "https://www.apple.com/newsroom/rss-feed.rss"}
+  - {id: aws-news, name: AWS News Blog, type: rss, tier: 1, url: "https://aws.amazon.com/blogs/aws/feed/"}
+  - {id: nvidia-blog, name: NVIDIA Blog, type: rss, tier: 1, url: "https://blogs.nvidia.com/feed/"}
+  - {id: openai-news, name: OpenAI News, type: rss, tier: 1, url: "https://openai.com/news/rss.xml"}
+  - {id: huggingface, name: Hugging Face Blog, type: rss, tier: 1, url: "https://huggingface.co/blog/feed.xml"}
+  - {id: lwn, name: LWN.net, type: rss, tier: 1, url: "https://lwn.net/headlines/rss"}
+  # --- Medios especializados ---
+  - {id: theverge, name: The Verge, type: rss, tier: 2, url: "https://www.theverge.com/rss/index.xml"}
+  - {id: arstechnica, name: Ars Technica, type: rss, tier: 2, url: "https://feeds.arstechnica.com/arstechnica/index"}
+  - {id: techcrunch, name: TechCrunch, type: rss, tier: 2, url: "https://techcrunch.com/feed/"}
+  - {id: theregister, name: The Register, type: rss, tier: 2, url: "https://www.theregister.com/headlines.atom"}
+  - {id: tomshardware, name: Tom's Hardware, type: rss, tier: 2, url: "https://www.tomshardware.com/feeds/all"}
+  - {id: servethehome, name: ServeTheHome, type: rss, tier: 2, url: "https://www.servethehome.com/feed/"}
+  - {id: phoronix, name: Phoronix, type: rss, tier: 2, url: "https://www.phoronix.com/rss.php"}
+  - {id: networkworld, name: Network World, type: rss, tier: 2, url: "https://www.networkworld.com/feed/"}
+  - {id: dcd, name: DatacenterDynamics, type: rss, tier: 2, url: "https://www.datacenterdynamics.com/en/rss/"}
+  - {id: infoq, name: InfoQ, type: rss, tier: 2, url: "https://feed.infoq.com/"}
+  - {id: techreview, name: MIT Technology Review, type: rss, tier: 2, url: "https://www.technologyreview.com/feed/"}
+  - {id: venturebeat-ai, name: VentureBeat AI, type: rss, tier: 2, url: "https://venturebeat.com/category/ai/feed/"}
+  - {id: zdnet, name: ZDNET, type: rss, tier: 2, url: "https://www.zdnet.com/news/rss.xml"}
+  - {id: wired, name: WIRED, type: rss, tier: 2, url: "https://www.wired.com/feed/rss"}
+  - {id: engadget, name: Engadget, type: rss, tier: 2, url: "https://www.engadget.com/rss.xml"}
+  # --- Descubrimiento ---
+  - {id: hn-front, name: Hacker News (≥300 pts), type: rss, tier: 3, url: "https://hnrss.org/frontpage?points=300"}
+  - id: gdelt-tech
+    name: GDELT (cobertura mundial)
+    type: gdelt
+    tier: 3
+    query: '("artificial intelligence" OR Nvidia OR Microsoft OR Apple OR semiconductor OR "data center" OR "open source") sourcelang:english'
+  - id: gnews-tech
+    name: Google News (tecnología)
+    type: googlenews
+    tier: 3
+    query: '"AI model" OR Nvidia OR "data center" OR semiconductor OR Microsoft OR Apple when:1d'
+
+# Dominios con historial de baja fiabilidad o contenido de granja SEO.
+# Sus artículos se marcan con la bandera "fuente_baja_confianza" y reciben menos peso.
+low_trust_domains:
+  - "prnewswire.com"
+  - "globenewswire.com"
+  - "einpresswire.com"
+  - "medium.com"
+  - "substack.com"
+  - "blogspot.com"
+  - "wordpress.com"
+
+# Dominios reconocidos que pueden aparecer vía GDELT / Google News; se les sube a tier 2.
+trusted_domains:
+  - reuters.com
+  - apnews.com
+  - bbc.com
+  - bbc.co.uk
+  - theguardian.com
+  - nytimes.com
+  - washingtonpost.com
+  - ft.com
+  - wsj.com
+  - bloomberg.com
+  - cnbc.com
+  - techcrunch.com
+  - theverge.com
+  - arstechnica.com
+  - wired.com
+  - zdnet.com
+  - theregister.com
+  - bleepingcomputer.com
+  - thehackernews.com
+  - therecord.media
+  - securityweek.com
+  - darkreading.com
+  - cyberscoop.com
+  - elpais.com
+  - lemonde.fr
+  - heise.de
+  - nikkei.com
+  - scmp.com
