@@ -190,6 +190,8 @@ class VulnCollector:
                 log.warning("NVD %s: %s", cid, exc)
                 continue
             for item in data.get("vulnerabilities", []):
+                if item["cve"]["id"] != cid:
+                    continue
                 self.db.upsert_vuln(parse_nvd_cve(item["cve"]))
                 self.stats["kev_enriched"] += 1
 
