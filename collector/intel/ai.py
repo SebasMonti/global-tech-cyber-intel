@@ -60,7 +60,7 @@ def _schema_hint(module: str) -> str:
     cats = TECH_CATEGORIES if module == "tech" else CYBER_CATEGORIES
     base = {
         "id": "<id recibido>",
-        "title_es": "título traducido al español",
+        "title_es": "titular en español, fiel a la fuente, completo y de 60 caracteres como máximo",
         "summary_es": "resumen",
         "category": "una de: " + " | ".join(cats),
         "tags": ["3-6 etiquetas cortas en minúsculas"],
